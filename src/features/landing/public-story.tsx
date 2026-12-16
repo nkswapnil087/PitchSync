@@ -28,15 +28,20 @@ function Credits() {
   return <details className="mx-auto max-w-[1440px] px-6 pb-12 text-sm text-[#d3e4d8] lg:px-12"><summary className="w-fit cursor-pointer underline underline-offset-4">Historical image credits</summary><ul className="mt-4 space-y-2 leading-6">{historyCredits.map((credit) => <li key={credit.title}>{credit.sourceUrl ? <a className="underline" href={credit.sourceUrl}>{credit.title}</a> : credit.title} — {credit.creator} · {credit.source} · {credit.license}</li>)}</ul></details>;
 }
 
+const overviewTravel = 1.27;
+const historyTravel = 1.515;
+const workspaceTravel = 1.605;
+
 function HistoryLayer({ index, progress }: { index: number; progress: MotionValue<number> }) {
   const item = history[index];
-  const start = index * .225;
-  const opacity = useTransform(progress, [start, start + .09, start + .22, start + .32], [0, 1, 1, 0]);
-  const textOpacity = useTransform(progress, [start, start + .09, start + .19, start + .27], [0, 1, 1, 0]);
-  const imageX = useTransform(progress, [start, start + .13, start + .32], index % 2 ? [240, 0, -145] : [-210, 0, 120]);
-  const imageY = useTransform(progress, [start, start + .13, start + .32], [145, 0, -125]);
-  const imageScale = useTransform(progress, [start, start + .17, start + .32], index === 0 ? [.8, 1, .87] : [.86, 1.05, .94]);
-  const textY = useTransform(progress, [start, start + .12, start + .27], [150, 0, -120]);
+  const pace = (value: number) => value / historyTravel;
+  const start = index * pace(.355);
+  const opacity = useTransform(progress, [start, start + pace(.09), start + pace(.35), start + pace(.45)], [0, 1, 1, 0]);
+  const textOpacity = useTransform(progress, [start, start + pace(.09), start + pace(.29), start + pace(.37)], [0, 1, 1, 0]);
+  const imageX = useTransform(progress, [start, start + pace(.13), start + pace(.32)], index % 2 ? [240, 0, -145] : [-210, 0, 120]);
+  const imageY = useTransform(progress, [start, start + pace(.13), start + pace(.32)], [145, 0, -125]);
+  const imageScale = useTransform(progress, [start, start + pace(.17), start + pace(.32)], index === 0 ? [.8, 1, .87] : [.86, 1.05, .94]);
+  const textY = useTransform(progress, [start, start + pace(.12), start + pace(.27)], [150, 0, -120]);
   return <>
     <motion.div style={{ opacity: textOpacity, y: textY }} className={`history-layer-copy history-layer-copy-${index}`}><p className="story-label">0{index + 1} / {item.era}</p><h3 className="heading-font mt-4 text-[clamp(2.7rem,4.3vw,5rem)] font-semibold leading-[.98]">{item.title}</h3><p className="mt-5 max-w-sm text-lg leading-8 text-[#d3e4d8]">{item.text}</p></motion.div>
     <motion.div style={{ opacity, x: imageX, y: imageY, scale: imageScale }} className={`history-layer-image history-layer-image-${index}`}><PhotoSlot src={item.image} alt={item.alt} className="h-full w-full" /></motion.div>
@@ -44,17 +49,19 @@ function HistoryLayer({ index, progress }: { index: number; progress: MotionValu
 }
 
 function CapabilityLayer({ index, progress }: { index: number; progress: MotionValue<number> }) {
-  const start = index * .2;
-  const opacity = useTransform(progress, [start, start + .08, start + .17, start + .27], [0, 1, 1, 0]);
-  const x = useTransform(progress, [start, start + .14, start + .4], [100, 0, -40]);
-  const y = useTransform(progress, [start, start + .14, start + .34], [35, 0, -55]);
+  const pace = (value: number) => value / overviewTravel;
+  const start = index * pace(.29);
+  const opacity = useTransform(progress, [start, start + pace(.08), start + pace(.26), start + pace(.36)], [0, 1, 1, 0]);
+  const x = useTransform(progress, [start, start + pace(.14), start + pace(.4)], [100, 0, -40]);
+  const y = useTransform(progress, [start, start + pace(.14), start + pace(.34)], [35, 0, -55]);
   return <motion.div style={{ opacity, x, y }} className="capability-row"><span className="capability-number">0{index + 1}</span><div><h3 className="heading-font text-[clamp(1.8rem,2.7vw,2.8rem)] font-semibold leading-tight">{capabilities[index][0]}</h3><p className="mt-2 text-base leading-7 text-[#d3e4d8]">{capabilities[index][1]}</p></div></motion.div>;
 }
 
 function WorkspaceLayer({ index, progress }: { index: number; progress: MotionValue<number> }) {
-  const start = index * .145;
-  const opacity = useTransform(progress, index === 5 ? [start, start + .07, 1] : [start, start + .07, start + .15, start + .25], index === 5 ? [0, 1, 1] : [0, 1, 1, 0]);
-  const y = useTransform(progress, index === 5 ? [start, start + .1, 1] : [start, start + .1, start + .25], index === 5 ? [70, 0, 0] : [70, 0, -65]);
+  const pace = (value: number) => value / workspaceTravel;
+  const start = index * pace(.225);
+  const opacity = useTransform(progress, index === 5 ? [start, start + pace(.07), 1] : [start, start + pace(.07), start + pace(.23), start + pace(.33)], index === 5 ? [0, 1, 1] : [0, 1, 1, 0]);
+  const y = useTransform(progress, index === 5 ? [start, start + pace(.1), 1] : [start, start + pace(.1), start + pace(.25)], index === 5 ? [70, 0, 0] : [70, 0, -65]);
   return <motion.div style={{ opacity, y }} className="workspace-layer"><p className="workspace-eyebrow">Workspace / 0{index + 1}</p><h3 className="heading-font mt-3 text-[clamp(2.5rem,4vw,4.5rem)] font-semibold leading-none">{roles[index].shortLabel}</h3><p className="mt-4 max-w-lg text-lg leading-8 text-white/75">{roles[index].description}</p><div className="workspace-wireframe" aria-label="Workspace areas"><div className="wireframe-top"><span /><span /><span /><p>PitchSync / {roles[index].shortLabel}</p></div><div className="wireframe-body"><div className="wireframe-side"><i /><i /><i /><i /></div><div className="wireframe-content"><p>Workspace areas</p><div className="flex flex-wrap gap-2">{workspaceModules[index].map((module) => <span key={module}>{module}</span>)}</div><div className="wireframe-lines"><i /><i /><i /></div></div></div></div></motion.div>;
 }
 
@@ -86,10 +93,11 @@ export function PublicStory() {
   const { scrollYProgress: overviewProgress } = useScroll({ target: overviewRef, offset: ["start start", "end end"] });
   const { scrollYProgress: rolesProgress } = useScroll({ target: rolesRef, offset: ["start start", "end end"] });
   const roleTrackY = useTransform(rolesProgress, [0, 1], [100, -145]);
-  const overviewIntroOpacity = useTransform(overviewProgress, [0, .25, .4], [1, 1, 0]);
-  const overviewIntroY = useTransform(overviewProgress, [0, .25, .55], [0, 0, -180]);
-  const overviewHeadingOpacity = useTransform(overviewProgress, [0, .58, .76], [1, 1, 0]);
-  const overviewHeadingY = useTransform(overviewProgress, [0, .56, .86], [0, 0, -180]);
+  const paceOverview = (value: number) => value / overviewTravel;
+  const overviewIntroOpacity = useTransform(overviewProgress, [0, paceOverview(.25), paceOverview(.4)], [1, 1, 0]);
+  const overviewIntroY = useTransform(overviewProgress, [0, paceOverview(.25), paceOverview(.55)], [0, 0, -180]);
+  const overviewHeadingOpacity = useTransform(overviewProgress, [0, paceOverview(.58), paceOverview(.76)], [1, 1, 0]);
+  const overviewHeadingY = useTransform(overviewProgress, [0, paceOverview(.56), paceOverview(.86)], [0, 0, -180]);
   const { scrollYProgress: bcbProgress } = useScroll({ target: bcbRef, offset: ["start end", "end start"] });
   const firstPhotoY = useTransform(bcbProgress, [0, .45, 1], [140, 0, -110]);
   const secondPhotoY = useTransform(bcbProgress, [0, .55, 1], [230, 0, -80]);
