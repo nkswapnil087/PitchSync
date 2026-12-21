@@ -220,12 +220,29 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .public-homepage .workspace-section { position: relative; z-index: 5; margin-top: -22vh; }
 .bcb-section .photo-placeholder { color: #d3e4d8; background: repeating-linear-gradient(135deg, transparent 0 70px, #d3e4d811 71px 72px), #0a513b; }
 @media (min-width: 1024px) {
-  .public-homepage .overview-section { min-height: 230vh; padding-top: 25vh; padding-bottom: 4rem; }
+  .public-homepage .overview-section { min-height: 330vh; padding-top: 25vh; padding-bottom: 4rem; }
   .public-homepage #history > div:first-child { padding-top: 4rem; }
-  .public-homepage .history-stage { height: 320vh; }
-  .public-homepage .bcb-section { padding-top: 5rem; padding-bottom: 5rem; }
-  .public-homepage .workspace-section { min-height: 175vh; padding: 0 0 2rem; }
+  .public-homepage .history-stage { height: 500vh; }
+  .public-homepage .bcb-section { min-height: 155vh; padding-top: 5rem; padding-bottom: 3rem; }
+  .public-homepage .bcb-section > div { position: sticky; top: 65px; }
+  .public-homepage .workspace-section { min-height: 260vh; padding: 0 0 2rem; }
   .public-homepage #history > div:first-child { transform: translateY(3rem); }
+}
+@media (max-width: 1023px) {
+  .public-homepage #pitch-showcase { height: auto; min-height: 100dvh; }
+  .public-homepage #pitch-showcase > div { position: relative; top: auto; min-height: calc(100dvh - 65px); overflow: hidden; }
+  .public-homepage #pitch-showcase > div > .relative { display: flex; flex-direction: column; gap: 1.5rem; padding-block: 3rem; }
+  .public-homepage #pitch-showcase > div > .relative > :first-child { order: 1; }
+  .public-homepage #pitch-showcase > div > .relative > :last-child { order: 2; width: min(100%, 36rem); align-self: center; }
+}
+@media (max-width: 600px) {
+  .public-homepage #pitch-showcase > div > .relative { padding-block: 2rem 3rem; }
+  .public-homepage #hero-title { font-size: clamp(2.5rem, 12vw, 4rem); }
+  .public-homepage #pitch-showcase > div > .relative > :last-child { width: min(100%, 24rem); }
+}
+@media (min-width: 1024px) and (max-height: 800px) {
+  .public-homepage #pitch-showcase > div > .relative { padding-block: 1rem; }
+  .public-homepage #hero-title { font-size: clamp(3rem, 4.5vw, 4.6rem); }
 }
 @media (max-width: 1023px) {
   .public-homepage .overview-section, .public-homepage #history, .public-homepage .bcb-section, .public-homepage .workspace-section { margin-top: 0; }
