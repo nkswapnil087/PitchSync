@@ -1,8 +1,8 @@
 export const team = [
-  { name: "Md. Arif Sadik Molla", image: "/images/team/arif-sadik.jpeg" },
+  { name: "Md. Arif Sadik Molla", image: "/images/team/arif-sadik.jpeg", portfolio: "https://arifsadik.pages.dev/" },
   { name: "Lt. Riddita Binte Rahat", image: "/images/team/riddita-rahat.jpeg" },
-  { name: "Nitun Kundu Swapnil", image: "/images/team/nitun-swapnil.jpeg" },
-  { name: "Faisal Ahmed Saad", image: "/images/team/faisal-saad.jpeg" },
+  { name: "Nitun Kundu Swapnil", image: "/images/team/nitun-swapnil.jpeg", portfolio: "https://nkswapnilportfolio.netlify.app/" },
+  { name: "Faisal Ahmed Saad", image: "/images/team/faisal-saad.jpeg", portfolio: "https://github.com/faisalahmed3301" },
   { name: "Safatul Jannat Shupti", image: "/images/team/safatul-shupti.jpeg" },
 ] as const;
 
